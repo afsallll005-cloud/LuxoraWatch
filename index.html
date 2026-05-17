@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME - Premium Watches</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            100: '#fcf8f2',
+                            400: '#d4af37',
+                            600: '#aa841b',
+                        },
+                        charcoal: '#111111',
+                        canvas: '#fcfcfc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Premium Hamburger Motion Mechanics */
+        .nav-icon span:nth-child(1) {
+            transform-origin: left center;
+        }
+
+        .nav-icon span:nth-child(2) {
+            transform-origin: left center;
+        }
+
+        .nav-icon span:nth-child(3) {
+            transform-origin: left center;
+        }
+
+        .nav-icon.open span:nth-child(1) {
+            transform: rotate(45deg);
+            top: -2px;
+            left: 4px;
+        }
+
+        .nav-icon.open span:nth-child(2) {
+            width: 0%;
+            opacity: 0;
+        }
+
+        .nav-icon.open span:nth-child(3) {
+            transform: rotate(-45deg);
+            top: 22px;
+            left: 4px;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-charcoal font-sans antialiased selection:bg-charcoal selection:text-white">
+
+    <header class="fixed w-full z-50 bg-charcoal/90 backdrop-blur-md text-white border-b border-white/5 tracking-wide">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+
+            <button id="menu-toggle" class="flex items-center space-x-3 group focus:outline-none z-50"
+                aria-label="Toggle Menu">
+                <div class="nav-icon w-5 h-4 relative flex flex-col justify-between cursor-pointer">
+                    <span
+                        class="block h-[1px] w-full bg-white transition-all duration-300 ease-in-out group-hover:bg-gold-400"></span>
+                    <span
+                        class="block h-[1px] w-2/3 bg-white transition-all duration-300 ease-in-out group-hover:bg-gold-400"></span>
+                    <span
+                        class="block h-[1px] w-full bg-white transition-all duration-300 ease-in-out group-hover:bg-gold-400"></span>
+                </div>
+                <span
+                    class="hidden sm:inline text-[9px] tracking-[0.4em] uppercase font-medium text-gray-400 group-hover:text-white transition-colors duration-300">Explore</span>
+            </button>
+
+            <!-- <div
+                class="text-2xl font-serif tracking-[0.35em] font-semibold flex items-center md:absolute md:left-1/2 md:-translate-x-1/2 cursor-default selection:bg-transparent">
+                TIM
+                <span class="text-gold-400 font-sans font-light text-xl tracking-normal">E</span>
+            </div> -->
+
+            <div><img src="./images/watchLogo.png" alt="" class="w-[150px]"></div>
+
+           <a href="./contact.html"> <div
+                class="text-[10px] tracking-[0.2em] font-medium text-gray-400 hover:text-gold-400 transition-colors duration-300 cursor-pointer">
+                CONTACT
+            </div></a>
+        </div>
+    </header>
+
+    <div id="full-menu"
+        class="fixed inset-0 z-40 bg-charcoal/98 backdrop-blur-2xl transition-all duration-500 transform -translate-y-full opacity-0 pointer-events-none flex items-center justify-center">
+        <div class="text-center w-full max-w-xl px-6">
+            <p
+                class="text-[10px] tracking-[0.4em] uppercase text-gold-400 mb-8 opacity-0 translate-y-4 transition-all duration-700 delay-100 menu-item">
+                Maison d'Horlogerie</p>
+            <nav class="flex flex-col space-y-6 text-white font-serif text-2xl md:text-4xl tracking-widest uppercase">
+                <a href="./index.html" onclick="toggleMenu()"
+                    class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-200 menu-item">Home</a>
+                <a href="./index.html" onclick="toggleMenu()"
+                    class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-300 menu-item">Collections</a>
+                <a href="" onclick="toggleMenu()"
+                    class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-400 menu-item">Gallery</a>
+                <a href="./index.html" onclick="toggleMenu()"
+                    class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-500 menu-item">Testimonials</a>
+                <a href="./contact.html" onclick="toggleMenu()"
+                    class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-600 menu-item">Contact
+                    Us</a>
+            </nav>
+            <div
+                class="mt-12 border-t border-white/10 pt-8 opacity-0 translate-y-4 transition-all duration-700 delay-700 menu-item">
+                <p class="text-xs tracking-widest text-gray-400 uppercase font-light">Boutique Locations</p>
+                <p class="text-[11px] tracking-wider text-gray-500 mt-2 font-light">New York &bull; Geneva &bull; London
+                    &bull; Tokyo</p>
+            </div>
+        </div>
+    </div>
+
+   <section class="relative h-screen bg-charcoal flex items-center justify-center overflow-hidden pt-20">
+    <div class="absolute inset-0 w-full h-full opacity-30 mix-blend-luminosity overflow-hidden">
+        <video 
+            autoplay 
+            loop 
+            muted 
+            playsinline 
+            class="w-full h-full object-cover scale-105 transform hover:scale-100 transition-transform duration-[10000ms]"
+        >
+            <source src="./video/watch.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-charcoal/40 pointer-events-none"></div>
+
+    <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+        <h1 class="font-logo text-4xl md:text-6xl lg:text-7xl tracking-wide leading-tight mb-6 uppercase">
+            Allow Yourself To<br>Be A Step Ahead
+        </h1>
+        <p class="text-xs md:text-sm tracking-[0.25em] uppercase text-gray-400 font-light mb-10 max-w-md mx-auto">
+            Choose a watch that expresses your uniqueness.
+        </p>
+        <a href="./buy.html"
+            class="inline-block bg-white text-charcoal px-10 py-4 text-[11px] tracking-[0.2em] uppercase font-semibold hover:bg-gold-400 hover:text-white transition-all duration-300 shadow-xl">
+            Order Now
+        </a>
+    </div>
+</section>
+
+    <section class="bg-[#141414] text-white border-b border-white/5 py-12">
+        <div
+            class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
+            <div class="pt-4 md:pt-0">
+                <h3 class="text-xs tracking-[0.15em] uppercase font-medium mb-1">Extended Warranty</h3>
+                <p class="text-[10px] tracking-wider text-gray-500 uppercase font-light">Up To 5 Year Coverage</p>
+            </div>
+            <div class="pt-6 md:pt-0">
+                <h3 class="text-xs tracking-[0.15em] uppercase font-medium mb-1">Free Shipping</h3>
+                <p class="text-[10px] tracking-wider text-gray-500 uppercase font-light">We Offer Free Shipping All Over
+                    The World</p>
+            </div>
+            <div class="pt-6 md:pt-0">
+                <h3 class="text-xs tracking-[0.15em] uppercase font-medium mb-1">Free 30 Days Returns</h3>
+                <p class="text-[10px] tracking-wider text-gray-500 uppercase font-light">Offered On All Items</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-28 max-w-7xl mx-auto px-6">
+        <div class="flex flex-col items-center justify-center mb-24">
+            <span class="text-[10px] tracking-[0.35em] uppercase text-gold-600 font-medium mb-3">Online Catalogue</span>
+            <div class="flex justify-center space-x-12 relative">
+                <button id="tab-best-sellers" onclick="switchCategory('best-sellers')"
+                    class="tab-btn font-serif text-sm tracking-[0.2em] uppercase pb-3 relative text-charcoal transition-all duration-300">
+                    Best Sellers
+                </button>
+                <button id="tab-new-in" onclick="switchCategory('new-in')"
+                    class="tab-btn font-serif text-sm tracking-[0.2em] uppercase pb-3 relative text-gray-400 hover:text-charcoal transition-all duration-300">
+                    New In
+                </button>
+                <button id="tab-sale" onclick="switchCategory('sale')"
+                    class="tab-btn font-serif text-sm tracking-[0.2em] uppercase pb-3 relative text-gray-400 hover:text-charcoal transition-all duration-300">
+                    Special Sale
+                </button>
+            </div>
+        </div>
+
+        <div id="product-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-20 min-h-[500px] transition-all duration-500 opacity-100">
+        </div>
+    </section>
+
+    <section class="bg-charcoal text-white grid grid-cols-1 md:grid-cols-2 items-center">
+        <div class="h-[500px] relative overflow-hidden bg-cover bg-center"
+            style="background-image: url('./images/watch(3).jpg');">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        <div class="p-12 md:p-24 lg:p-32 max-w-2xl">
+            <p class="font-serif text-2xl tracking-wide text-gold-400 mb-6">Uncompromising Heritage</p>
+            <p class="text-sm md:text-base tracking-[0.12em] font-light leading-relaxed text-gray-300">
+                Choose a watch that will not only be an integral part of your style but also a symbol of your
+                unparalleled precision.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-24 text-center max-w-7xl mx-auto px-6">
+        <h2 class="font-serif text-2xl tracking-widest uppercase text-gray-400 text-[11px] mb-12">Curated Manufacturers
+        </h2>
+        <div
+            class="grid grid-cols-2 md:grid-cols-6 gap-12 items-center justify-items-center opacity-40 grayscale transition-opacity duration-300 hover:opacity-70">
+            <span class="font-serif text-base tracking-widest font-bold">TIMEX</span>
+            <span class="font-serif text-base tracking-[0.3em]">GUCCI</span>
+            <span class="font-serif text-lg italic font-semibold text-charcoal">&Omega; OMEGA</span>
+            <span
+                class="font-serif text-base tracking-widest font-extrabold border px-2 py-0.5 border-black">TISSOT</span>
+            <span class="font-serif text-lg tracking-wider font-light italic">Cartier</span>
+            <span class="font-sans text-lg tracking-tighter font-black text-charcoal">CASIO</span>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#fafafa] border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-serif text-3xl tracking-wide text-center mb-16">Boutique Reviews</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 border border-gray-100 shadow-sm flex flex-col justify-between rounded-sm">
+                    <div>
+                        <div class="h-52 overflow-hidden mb-6 bg-gray-100">
+                            <img src="./images/watch(8).jpg" alt="Wrist detail"
+                                class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <h4 class="font-medium tracking-wide text-xs uppercase text-gray-400 mb-2">Mark R.</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed font-light">"I am thrilled with the watch I
+                            purchased! The design is exquisite, and it adds a touch of sophistication to my style.
+                            Highly recommended!"</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 border border-gray-100 shadow-sm flex flex-col justify-between rounded-sm">
+                    <div>
+                        <div class="h-52 overflow-hidden mb-6 bg-gray-100">
+                            <img src="./images/watch(2).jpg" alt="Wrist detail"
+                                class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <h4 class="font-medium tracking-wide text-xs uppercase text-gray-400 mb-2">Milana K.</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed font-light">"I love my new watch! It's a perfect
+                            blend of style and functionality. The attention to detail is impressive."</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 border border-gray-100 shadow-sm flex flex-col justify-between rounded-sm">
+                    <div>
+                        <div class="h-52 overflow-hidden mb-6 bg-gray-100">
+                            <img src="./images/watch(10).jpg" alt="Wrist detail"
+                                class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <h4 class="font-medium tracking-wide text-xs uppercase text-gray-400 mb-2">Nikolas M.</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed font-light">"Great customer service and an
+                            amazing selection of watches! I found the perfect timepiece that suits my taste and
+                            lifestyle."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-charcoal text-white pt-24 pb-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 mb-20 items-center">
+            <div>
+                <h3 class="font-serif text-3xl tracking-wide mb-3">Be The First To Know</h3>
+                <p class="text-xs tracking-wider text-gray-400 font-light max-w-sm leading-relaxed mb-6">Discover how to
+                    find the best watch and enjoy exclusive products and offers via email.</p>
+                <form class="flex max-w-md border border-white/10 focus-within:border-white/40 transition-colors">
+                    <input type="email" placeholder="ENTER YOUR EMAIL"
+                        class="bg-transparent text-[10px] tracking-widest px-4 py-4 w-full outline-none text-white placeholder-gray-600 uppercase">
+                    <button type="submit"
+                        class="bg-white text-charcoal text-[10px] tracking-widest uppercase font-bold px-8 py-4 hover:bg-gold-400 hover:text-white transition-colors">Join</button>
+                </form>
+            </div>
+            <div class="h-64 relative opacity-20 overflow-hidden bg-cover bg-center"
+                style="background-image: url('./images/watch(10).jpg');">
+            </div>
+        </div>
+
+        <hr class="border-white/5 max-w-7xl mx-auto mb-10 mx-6">
+
+        <div
+            class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-[11px] tracking-widest text-gray-500 space-y-6 md:space-y-0">
+            <div>
+                <div class="text-lg font-serif tracking-[0.3em] font-semibold text-white mb-2">Luxora<span
+                        class="text-gold-400 font-sans font-light text-base tracking-normal"></span></div>
+                <p class="font-light">5335 Madison Ave, New York, NY 10022</p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end space-y-4">
+                <nav class="flex space-x-6 text-gray-400 uppercase text-[10px] tracking-[0.2em]">
+                    <a href="#" class="hover:text-white transition-colors">Home</a>
+                    <a href="#" class="hover:text-white transition-colors">Gallery</a>
+                    <a href="#" class="hover:text-white transition-colors">Testimonials</a>
+                    <a href="#" class="hover:text-white transition-colors">Contact</a>
+                </nav>
+                <div class="text-gray-400">+1 123 45 67 89</div>
+            </div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto px-6 mt-16 pt-4 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[9px] uppercase tracking-widest text-gray-600 space-y-2 sm:space-y-0">
+            <p>&copy; 2026 Timely Agency. All rights reserved.</p>
+            <a href="#" class="hover:text-gray-400 transition-colors">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Overlay Switch Controls
+        const menuToggle = document.getElementById('menu-toggle');
+        const fullMenu = document.getElementById('full-menu');
+        const iconBars = document.querySelector('.nav-icon');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        function toggleMenu() {
+            iconBars.classList.toggle('open');
+
+            if (fullMenu.classList.contains('-translate-y-full')) {
+                fullMenu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                fullMenu.classList.add('translate-y-0', 'opacity-100');
+                document.body.classList.add('overflow-hidden');
+
+                menuItems.forEach((item) => {
+                    item.classList.remove('translate-y-4', 'opacity-0');
+                    item.classList.add('translate-y-0', 'opacity-100');
+                });
+            } else {
+                fullMenu.classList.remove('translate-y-0', 'opacity-100');
+                fullMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                document.body.classList.remove('overflow-hidden');
+
+                menuItems.forEach((item) => {
+                    item.classList.remove('translate-y-0', 'opacity-100');
+                    item.classList.add('translate-y-4', 'opacity-0');
+                });
+            }
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+
+        // Catalog Database Array Content
+        const watchCollections = {
+            'best-sellers': [
+                {
+                    brand: "Seiko",
+                    name: "Prospex Speedtimer Speedmaster European Exclusive Limited Edition Watch",
+                    price: "£620.00",
+                    oldPrice: null,
+                    img: "./images/watch(1).jpg"
+                },
+                {
+                    brand: "Tissot",
+                    name: "Seastar 1000 Powermatic 80 Watch T1204071104103",
+                    price: "£715.35",
+                    oldPrice: "£795.00",
+                    img: "./images/watch(2).jpg"
+                },
+                {
+                    brand: "Alpina",
+                    name: "Startimer Pilot Big Date Black Dial Watch AL-372B4S6B",
+                    price: "£895.00",
+                    oldPrice: null,
+                    img: "./images/watch(4).jpg"
+                },
+                {
+                    brand: "Bulova",
+                    name: "Marine Star Chronograph Stainless Steel Bracelet Watch 98B384",
+                    price: "£374.35",
+                    oldPrice: "£445.00",
+                    img: "./images/watch(5).jpg"
+                }
+            ],
+            'new-in': [
+                {
+                    brand: "TAG Heuer",
+                    name: "Carrera Chronograph Automatic Blue Dial Steel Master Special",
+                    price: "£4,200.00",
+                    oldPrice: null,
+                    img: "./images/watch(6).jpg"
+                },
+                {
+                    brand: "Tudor",
+                    name: "Black Bay Fifty-Eight Manufacture Calibre Mechanical Edition",
+                    price: "£3,100.00",
+                    oldPrice: null,
+                    img: "./images/watch(7).jpg"
+                },
+                {
+                    brand: "Longines",
+                    name: "Spirit Zulu Time GMT 42mm Vintage Luxury Brown Strap",
+                    price: "£2,600.00",
+                    oldPrice: null,
+                    img: "./images/watch(8).jpg"
+                },
+                {
+                    brand: "Hamilton",
+                    name: "Khaki Field Murph Auto 38mm Pure Titanium Edition",
+                    price: "£820.00",
+                    oldPrice: null,
+                    img: "./images/watch(9).jpg"
+                }
+            ],
+            'sale': [
+                {
+                    brand: "Tissot",
+                    name: "Seastar 1000 Powermatic 80 Watch T1204071104103",
+                    price: "£715.35",
+                    oldPrice: "£795.00",
+                    img: "./images/watch(10).jpg"
+                },
+                {
+                    brand: "Bulova",
+                    name: "Marine Star Chronograph Stainless Steel Bracelet Watch 98B384",
+                    price: "£374.35",
+                    oldPrice: "£445.00",
+                    img: "./images/watch(11).jpg"
+                },
+                {
+                    brand: "Citizen",
+                    name: "Eco-Drive Promaster Diver Polyurethane Heavy Duty Strap Watch",
+                    price: "£199.00",
+                    oldPrice: "£275.00",
+                    img: "./images/watch(12).jpg"
+                },
+                {
+                    brand: "Seiko",
+                    name: "5 Sports Automatic Khaki Fabric Special Clearance Markdown",
+                    price: "£210.00",
+                    oldPrice: "£280.00",
+                    img: "./images/watch(13).jpg"
+                }
+            ]
+        };
+
+        function switchCategory(categoryKey) {
+            const grid = document.getElementById('product-grid');
+            const tabs = document.querySelectorAll('.tab-btn');
+
+            tabs.forEach(tab => {
+                if (tab.id === `tab-${categoryKey}`) {
+                    tab.classList.add('text-charcoal', 'font-semibold');
+                    tab.classList.remove('text-gray-400');
+                    // Premium minimal underline state injection
+                    if (!document.getElementById(`line-${tab.id}`)) {
+                        tab.innerHTML += `<span id="line-${tab.id}" class="absolute bottom-0 left-0 w-full h-[2px] bg-charcoal transform scale-x-100 transition-transform duration-300"></span>`;
+                    }
+                } else {
+                    tab.classList.remove('text-charcoal', 'font-semibold');
+                    tab.classList.add('text-gray-400');
+                    const dynamicLine = document.getElementById(`line-${tab.id}`);
+                    if (dynamicLine) dynamicLine.remove();
+                }
+            });
+
+            grid.classList.add('opacity-0', 'translate-y-4');
+
+            setTimeout(() => {
+                grid.innerHTML = '';
+                const items = watchCollections[categoryKey];
+
+                items.forEach(item => {
+                    const oldPriceMarkup = item.oldPrice
+                        ? `<span class="text-gray-400 line-through font-light text-[11px] ml-2 tracking-normal">${item.oldPrice}</span>`
+                        : '';
+                    const basePriceColor = item.oldPrice ? 'text-red-600' : 'text-charcoal';
+
+                    const cardHTML = `
+                        <a href="./buy.html" class="group block relative bg-canvas overflow-hidden rounded-md transition-all duration-500 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] border border-gray-100/40">
+                            <div class="relative w-full aspect-[4/5] bg-gradient-to-b from-[#fafafa] to-[#f4f4f4] flex items-center justify-center p-10 overflow-hidden">
+                                <img src="${item.img}" alt="${item.name}" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-700 cubic-bezier(0.15, 0.85, 0.45, 1) group-hover:scale-105 group-hover:-translate-y-2">
+                                
+                                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-8 opacity-0 bg-charcoal text-white text-[9px] font-medium tracking-[0.25em] uppercase px-5 py-2.5 rounded-sm transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 whitespace-nowrap shadow-xl">
+                                    Discover Piece
+                                </div>
+                            </div>
+                            
+                            <div class="p-6 bg-white transition-colors duration-500">
+                                <span class="block font-serif text-[11px] tracking-[0.2em] uppercase text-gold-600 font-medium mb-2">${item.brand}</span>
+                                <h3 class="text-xs text-gray-700 tracking-wide font-light line-clamp-2 leading-relaxed mb-4 min-h-[32px]">${item.name}</h3>
+                                <div class="flex items-center justify-between pt-2 border-t border-gray-50/80">
+                                    <span class="text-xs font-semibold tracking-wider ${basePriceColor}">${item.price}${oldPriceMarkup}</span>
+                                    <span class="text-[10px] tracking-widest uppercase font-medium text-gray-300 group-hover:text-charcoal transition-colors duration-300">&rarr;</span>
+                                </div>
+                            </div>
+                        </a>
+                    `;
+                    grid.innerHTML += cardHTML;
+                });
+
+                grid.classList.remove('opacity-0', 'translate-y-4');
+            }, 250);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            switchCategory('best-sellers');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZIORA - Concierge & Contact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#111111',
+            gold: {
+              400: '#c4a46c',
+            }
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            logo: ['Cinzel', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom smooth scrollbar for premium editorial feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fdfbf7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c4a46c;
+    }
+  </style>
+</head>
+<body class="bg-[#fdfbf7] text-[#2b2b2b] font-sans selection:bg-[#a3998e] selection:text-white antialiased pt-20">
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-charcoal/90 backdrop-blur-md text-white border-b border-white/5 tracking-wide">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+
+            <button id="menu-toggle" class="flex items-center space-x-3 group focus:outline-none z-50" aria-label="Toggle Menu">
+                <div class="nav-icon w-5 h-4 relative flex flex-col justify-between cursor-pointer">
+                    <span id="bar1" class="block h-[1px] w-full bg-white transition-all duration-300 ease-in-out group-hover:bg-gold-400"></span>
+                    <span id="bar2" class="block h-[1px] w-2/3 bg-white transition-all duration-300 ease-in-out group-hover:bg-gold-400"></span>
+                    <span id="bar3" class="block h-[1px] w-full bg-white transition-all duration-300 ease-in-out group-hover:bg-gold-400"></span>
+                </div>
+                <span id="toggle-text" class="hidden sm:inline text-[9px] tracking-[0.4em] uppercase font-medium text-gray-400 group-hover:text-white transition-colors duration-300">Explore</span>
+            </button>
+
+            <div>
+                <a href="./index.html">
+                    <img src="./images/watchLogo.png" alt="ZIORA Logo" class="w-[150px] brightness-0 invert object-contain">
+                </a>
+            </div>
+
+            <button id="contact-trigger" class="text-[10px] tracking-[0.2em] font-medium text-gold-400 transition-colors duration-300 bg-transparent border-none outline-none">
+                CONTACT
+            </button>
+        </div>
+    </header>
+
+    <div id="full-menu" class="fixed inset-0 z-40 bg-charcoal/98 backdrop-blur-2xl transition-all duration-500 transform -translate-y-full opacity-0 pointer-events-none flex items-center justify-center">
+        <div class="text-center w-full max-w-xl px-6">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-gold-400 mb-8 opacity-0 translate-y-4 transition-all duration-700 delay-100 menu-item">
+                Maison d'Horlogerie
+            </p>
+            <nav class="flex flex-col space-y-6 text-white font-logo text-2xl md:text-3xl tracking-widest uppercase">
+                <a href="./index.html" class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-200 menu-item">Home</a>
+                <a href="./shop.html" class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-300 menu-item">Collections</a>
+                <a href="#" class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-400 menu-item">Gallery</a>
+                <a href="#" class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-500 menu-item">Testimonials</a>
+                <a href="./contact.html" class="hover:text-gold-400 transition-colors duration-300 opacity-0 translate-y-4 transition-all duration-700 delay-600 menu-item">Contact Us</a>
+            </nav>
+            <div class="mt-12 border-t border-white/10 pt-8 opacity-0 translate-y-4 transition-all duration-700 delay-700 menu-item">
+                <p class="text-xs tracking-widest text-gray-400 uppercase font-light">Boutique Locations</p>
+                <p class="text-[11px] tracking-wider text-gray-500 mt-2 font-light">New York &bull; Geneva &bull; London &bull; Tokyo</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-[1250px] mx-auto px-5 py-16 md:py-24">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16 md:mb-24">
+            <span class="text-[11px] tracking-[4px] text-[#c4a46c] font-semibold block uppercase mb-3">Maison Concierge</span>
+            <h1 class="text-4xl md:text-5xl font-normal text-[#111] tracking-wide font-logo uppercase mb-6">Connect With Us</h1>
+            <p class="text-sm leading-relaxed text-[#5c554c] font-light">
+                Whether seeking guidance on a specific reference timepiece, arranging a private boutique viewing, or requiring movement maintenance, our specialized horology concierge panel remains at your prompt disposal.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-20 items-start">
+            
+            <div class="bg-white border border-[#eae5dd] p-8 md:p-10 shadow-sm">
+                <h2 class="text-xs font-bold tracking-[2px] text-[#111] uppercase mb-8 pb-3 border-b border-[#eae5dd]">
+                    Digital Inquiry Dispatch
+                </h2>
+                
+                <form class="space-y-6" onsubmit="event.preventDefault();">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] tracking-wider font-semibold uppercase text-[#111] mb-2">First Name *</label>
+                            <input type="text" required class="w-full bg-[#fdfbf7] border border-[#eae5dd] focus:border-[#c4a46c] text-sm px-4 py-3 outline-none transition-colors font-light">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] tracking-wider font-semibold uppercase text-[#111] mb-2">Last Name *</label>
+                            <input type="text" required class="w-full bg-[#fdfbf7] border border-[#eae5dd] focus:border-[#c4a46c] text-sm px-4 py-3 outline-none transition-colors font-light">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] tracking-wider font-semibold uppercase text-[#111] mb-2">Email Address *</label>
+                        <input type="email" required class="w-full bg-[#fdfbf7] border border-[#eae5dd] focus:border-[#c4a46c] text-sm px-4 py-3 outline-none transition-colors font-light">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] tracking-wider font-semibold uppercase text-[#111] mb-2">Subject / Nature of Inquiry</label>
+                        <select class="w-full bg-[#fdfbf7] border border-[#eae5dd] focus:border-[#c4a46c] text-sm px-4 py-3 outline-none transition-colors font-light text-[#5c554c]">
+                            <option>General Horology Guidance</option>
+                            <option>Private Showroom Booking</option>
+                            <option>Calibre Servicing & Warranty</option>
+                            <option>Bespoke Custom Commissions</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] tracking-wider font-semibold uppercase text-[#111] mb-2">Your Message *</label>
+                        <textarea rows="5" required class="w-full bg-[#fdfbf7] border border-[#eae5dd] focus:border-[#c4a46c] text-sm px-4 py-3 outline-none transition-colors font-light resize-none placeholder-gray-400/70" placeholder="Please provide specific collection references if applicable..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#111] text-white py-4 font-semibold tracking-wider text-xs hover:bg-black/90 active:scale-[0.99] transition-all uppercase">
+                        Transmit Message
+                    </button>
+                </form>
+            </div>
+
+            <div class="space-y-12">
+                
+                <div>
+                    <h2 class="text-xs font-bold tracking-[2px] text-[#111] uppercase mb-5">Direct Contact Lines</h2>
+                    <div class="space-y-4 text-sm font-light text-[#5c554c] leading-relaxed">
+                        <div class="flex items-start gap-4">
+                            <span class="text-[#c4a46c] text-xs mt-0.5">✦</span>
+                            <div>
+                                <p class="text-[11px] font-semibold tracking-wide text-neutral-900 uppercase">Maison Client Desk</p>
+                                <a href="mailto:concierge@luxora.com" class="hover:text-[#111] underline transition-colors">concierge@Luxora.com</a>
+                                <p class="text-xs text-gray-400 mt-0.5">Response Horizon: Within 12 Hours</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="text-[#c4a46c] text-xs mt-0.5">✦</span>
+                            <div>
+                                <p class="text-[11px] font-semibold tracking-wide text-neutral-900 uppercase">Secure Telephone Exchange</p>
+                                <a href="tel:+15550123456" class="hover:text-[#111] transition-colors">+1 (555) 012-3456</a>
+                                <p class="text-xs text-gray-400 mt-0.5">Mon–Fri, 9am–6pm EST</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-[#eae5dd]">
+
+                <div>
+                    <h2 class="text-xs font-bold tracking-[2px] text-[#111] uppercase mb-6">Global Salons</h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div class="space-y-2 font-light text-xs text-[#5c554c] leading-relaxed">
+                            <p class="text-[11px] font-semibold tracking-wide text-neutral-900 uppercase">New York Flagship Atelier</p>
+                            <p>742 Fifth Avenue,<br>New York, NY 10153</p>
+                            <p class="text-[10px] text-gray-400 pt-1">By Appointment Exclusive</p>
+                        </div>
+                        
+                        <div class="space-y-2 font-light text-xs text-[#5c554c] leading-relaxed">
+                            <p class="text-[11px] font-semibold tracking-wide text-neutral-900 uppercase">Geneva Private Vault Salon</p>
+                            <p>Rue du Rhône 42,<br>1204 Geneva, Switzerland</p>
+                            <p class="text-[10px] text-gray-400 pt-1">By Appointment Exclusive</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-[#eae5dd]">
+
+                <div class="bg-[#fcfbf7] border border-dashed border-[#eae5dd] p-6 text-xs font-light text-[#7c756b] leading-relaxed">
+                    <p class="font-semibold text-[#111] tracking-wide uppercase mb-2">Looking for Instant Setup Guidance?</p>
+                    <p>Review our comprehensive digital <a href="#" class="underline hover:text-[#111] font-medium text-[#c4a46c]">Calibre Sizing & Care Matrix</a> to access quick schematics on custom strap alterations and mechanical self-winding resets.</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+   <footer class="bg-charcoal text-white pt-24 pb-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 mb-20 items-center">
+            <div>
+                <h3 class="font-serif text-3xl tracking-wide mb-3">Be The First To Know</h3>
+                <p class="text-xs tracking-wider text-gray-400 font-light max-w-sm leading-relaxed mb-6">Discover how to
+                    find the best watch and enjoy exclusive products and offers via email.</p>
+                <form class="flex max-w-md border border-white/10 focus-within:border-white/40 transition-colors">
+                    <input type="email" placeholder="ENTER YOUR EMAIL"
+                        class="bg-transparent text-[10px] tracking-widest px-4 py-4 w-full outline-none text-white placeholder-gray-600 uppercase">
+                    <button type="submit"
+                        class="bg-white text-charcoal text-[10px] tracking-widest uppercase font-bold px-8 py-4 hover:bg-gold-400 hover:text-white transition-colors">Join</button>
+                </form>
+            </div>
+            <div class="h-64 relative opacity-20 overflow-hidden bg-cover bg-center"
+                style="background-image: url('./images/watch(10).jpg');">
+            </div>
+        </div>
+
+        <hr class="border-white/5 max-w-7xl mx-auto mb-10 mx-6">
+
+        <div
+            class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-[11px] tracking-widest text-gray-500 space-y-6 md:space-y-0">
+            <div>
+                <div class="text-lg font-serif tracking-[0.3em] font-semibold text-white mb-2">Luxora<span
+                        class="text-gold-400 font-sans font-light text-base tracking-normal"></span></div>
+                <p class="font-light">5335 Madison Ave, New York, NY 10022</p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end space-y-4">
+                <nav class="flex space-x-6 text-gray-400 uppercase text-[10px] tracking-[0.2em]">
+                    <a href="#" class="hover:text-white transition-colors">Home</a>
+                    <a href="#" class="hover:text-white transition-colors">Gallery</a>
+                    <a href="#" class="hover:text-white transition-colors">Testimonials</a>
+                    <a href="#" class="hover:text-white transition-colors">Contact</a>
+                </nav>
+                <div class="text-gray-400">+1 123 45 67 89</div>
+            </div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto px-6 mt-16 pt-4 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[9px] uppercase tracking-widest text-gray-600 space-y-2 sm:space-y-0">
+            <p>&copy; 2026 Timely Agency. All rights reserved.</p>
+            <a href="#" class="hover:text-gray-400 transition-colors">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById('menu-toggle');
+        const contactBtn = document.getElementById('contact-trigger');
+        const fullMenu = document.getElementById('full-menu');
+        const toggleText = document.getElementById('toggle-text');
+        const menuItems = document.querySelectorAll('.menu-item');
+        
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+
+        let isOpen = false;
+
+        function toggleMenu() {
+            isOpen = !isOpen;
+            if (isOpen) {
+                fullMenu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                toggleText.textContent = "Close";
+                document.body.classList.add('overflow-hidden');
+                
+                bar1.style.transform = "rotate(45deg) translate(5px, 6px)";
+                bar2.style.opacity = "0";
+                bar3.style.transform = "rotate(-45deg) translate(5px, -6px)";
+
+                menuItems.forEach((item) => {
+                    item.classList.remove('opacity-0', 'translate-y-4');
+                });
+            } else {
+                fullMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                toggleText.textContent = "Explore";
+                document.body.classList.remove('overflow-hidden');
+                
+                bar1.style.transform = "none";
+                bar2.style.opacity = "1";
+                bar3.style.transform = "none";
+
+                menuItems.forEach((item) => {
+                    item.classList.add('opacity-0', 'translate-y-4');
+                });
+            }
+        }
+
+        toggleBtn.addEventListener('click', toggleMenu);
+        contactBtn.addEventListener('click', () => {
+            if(window.location.pathname.includes('contact.html')) {
+                toggleMenu();
+            } else {
+                window.location.href = "./contact.html";
+            }
+        });
+    </script>
+</body>
+</html>
